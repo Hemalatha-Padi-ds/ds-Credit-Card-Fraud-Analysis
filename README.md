@@ -71,7 +71,7 @@ The models are evaluated using the following metrics:
 - Fraud and risk analysis
 - transactions explorer
 
-## 🎯 Expected Outcomes
+##  Expected Outcomes
 
 - Identify potentially fraudulent anamaly and risk credit card transactions.
 - Understand fraudulent transaction patterns.
@@ -79,7 +79,7 @@ The models are evaluated using the following metrics:
 - Evaluate model performance.
 - Visualize  results through an interactive dashboard.
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 - Implement Random Forest and XGBoost algorithms.
 - Improve fraud detection accuracy.
@@ -87,7 +87,7 @@ The models are evaluated using the following metrics:
 - Deploy the application using Streamlit Cloud.
 - Explore advanced anomaly detection techniques.
 
-## 📝 Conclusion
+##  Conclusion
 
 This project demonstrates the application of DataScience techniques in detecting fraudulent credit card transactions.
 
