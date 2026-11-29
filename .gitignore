@@ -1,0 +1,26 @@
+#Python cache
+__pycache__/
+*.pyc
+
+#Virtual environments
+venv/
+.venv/
+.env
+
+#juyter files
+.ipynb_checkpoints/
+
+#Raw and processed datasets
+data/raw/*.csv
+data/processed/*.csv
+
+#Model files
+models/*pkl
+models/*.joblib
+
+#System files
+.DS_Store
+Thumbs.db
+
+#VScode setttings
+.vscode/
