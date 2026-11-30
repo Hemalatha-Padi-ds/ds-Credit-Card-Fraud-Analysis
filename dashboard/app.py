@@ -235,7 +235,7 @@ if page == "Overview":
     st.title("Credit Card Fraud Explorer")
     total = len(df)
     fraud = int((df["Class"] == 1).sum())
-    legitimate = int((df["Class"] == 0).sum())
+    genuine = int((df["Class"] == 0).sum())
     fraud_percentage = fraud / total * 100 if total else 0
     fraud_amount = df.loc[
         df["Class"] == 1, "Amount"
@@ -244,15 +244,15 @@ if page == "Overview":
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Total Transactions", f"{total:,}")
     c2.metric("Fraud Transactions", f"{fraud:,}")
-    c3.metric("Legitimate", f"{legitimate:,}")
+    c3.metric("genuine", f"{genuine:,}")
     c4.metric("Fraud Rate", f"{fraud_percentage:.3f}%")
     c5.metric("Fraud Amount", f"${fraud_amount:,}")
     st.markdown("---")
     st.subheader("Transaction Analysis")
     left, right = st.columns(2)
     distribution = pd.DataFrame({
-        "Transaction Type": ["Legitimate", "Fraud"],
-        "Count": [legitimate, fraud]
+        "Transaction Type": ["genuine", "Fraud"],
+        "Count": [genuine, fraud]
     })
     with left:
         fig = px.pie(
@@ -262,10 +262,10 @@ if page == "Overview":
             hole=0.55,
             color="Transaction Type",
             color_discrete_map={
-                "Legitimate": "#1677E8",
+                "genuine": "#1677E8",
                 "Fraud": "#FF4B64"
             },
-            title="Fraud vs Legitimate Distribution"
+            title="Fraud vs genuine Distribution"
         )
         st.plotly_chart(
             fig,
@@ -279,7 +279,7 @@ if page == "Overview":
             color="Transaction Type",
             text_auto=True,
             color_discrete_map={
-                "Legitimate": "#1677E8",
+                "genuine": "#1677E8",
                 "Fraud": "#FF4B64"
             },
             title="Transaction Count Comparison"
@@ -308,7 +308,7 @@ if page == "Overview":
     c1, c2, c3 = st.columns(3)
     c1.metric("Dataset Records", f"{total:,}")
     c2.metric("Total Features", X_test.shape[1])
-    c3.metric("Fraud Imbalance Ratio",f"{legitimate / fraud:.1f}:1" if fraud else "N/A")
+    c3.metric("Fraud Imbalance Ratio",f"{genuine / fraud:.1f}:1" if fraud else "N/A")
     with st.expander("View Dataset Columns"):
         st.write(list(df.columns))
 elif page == "Fraud Predictor":
@@ -399,7 +399,7 @@ elif page == "Fraud Predictor":
             c2.metric(
                 "Predicted Result",
                 "FRAUD" if prediction == 1
-                else "LEGITIMATE"
+                else "genuine"
             )
             st.write("Fraud Probability")
             st.progress(float(probability))
@@ -409,7 +409,7 @@ elif page == "Fraud Predictor":
                 )
             else:
                 st.success(
-                    "Transaction classified as Legitimate."
+                    "Transaction classified as genuine."
                 )
         except Exception as e:
             st.error(
@@ -519,7 +519,7 @@ elif page == "Fraud Analytics":
                         "Fraud Probability": probability * 100,
                         "Prediction": (
                         "FRAUD" if prediction == 1
-                        else "LEGITIMATE"
+                        else "genuine"
                         ),
                         "Risk Level": risk
                     })
@@ -556,7 +556,7 @@ elif page == "Fraud Analytics":
                 fraud_amounts = df.loc[
                 df["Class"] == 1, "Amount"
                 ]
-                legitimate_amounts = df.loc[
+                genuine_amounts = df.loc[
                 df["Class"] == 0, "Amount"
                 ]
                 c1, c2 = st.columns(2)
@@ -565,8 +565,8 @@ elif page == "Fraud Analytics":
                 f"€{fraud_amounts.median():.2f}"
                 )
                 c2.metric(
-                "Historical Legitimate Median",
-                f"€{legitimate_amounts.median():.2f}"
+                "Historical genuine Median",
+                f"€{genuine_amounts.median():.2f}"
                 )
                 fig = px.histogram(
                 df,
@@ -617,7 +617,7 @@ elif page == "Fraud Analytics":
         with c2:
             transaction_type = st.selectbox(
                 "Transaction Type",
-                ["All", "Fraud", "Legitimate"],
+                ["All", "Fraud", "genuine"],
                 key="dataset_transaction_type"
             )
         filtered = df[
@@ -630,7 +630,7 @@ elif page == "Fraud Analytics":
             filtered = filtered[
                 filtered["Class"] == 1
             ]
-        elif transaction_type == "Legitimate":
+        elif transaction_type == "genuine":
             filtered = filtered[
                 filtered["Class"] == 0
             ]
@@ -638,7 +638,7 @@ elif page == "Fraud Analytics":
         fraud_count = int(
             (filtered["Class"] == 1).sum()
         )
-        legitimate_count = int(
+        genuine_count = int(
             (filtered["Class"] == 0).sum()
         )
         c1, c2, c3 = st.columns(3)
@@ -651,8 +651,8 @@ elif page == "Fraud Analytics":
             f"{fraud_count:,}"
         )
         c3.metric(
-            "Legitimate Transactions",
-            f"{legitimate_count:,}"
+            "genuine Transactions",
+            f"{genuine_count:,}"
         )
         if filtered.empty:
             st.warning(
@@ -768,11 +768,11 @@ elif page == "Fraud Analytics":
                 cm,
                 text_auto=True,
                 x=[
-                    "Predicted Legitimate",
+                    "Predicted genuine",
                     "Predicted Fraud"
                 ],
                 y=[
-                    "Actual Legitimate",
+                    "Actual genuine",
                     "Actual Fraud"
                 ],
                 color_continuous_scale="Blues",
@@ -896,7 +896,7 @@ elif page == "Transaction Explorer":
         c1, c2, c3 = st.columns(3)
         c1.metric("Transaction Number", f"{int(search_id)}")
         c2.metric("Transaction Amount", f"${selected_row['Amount']:.2f}")
-        c3.metric("Actual Class", "FRAUD" if selected_row["Class"] == 1 else "LEGITIMATE")
+        c3.metric("Actual Class", "FRAUD" if selected_row["Class"] == 1 else "genuine")
         with st.expander("View Complete Transaction Features"):
             st.dataframe(
                 X_test.iloc[int(search_id) - 1].to_frame(
@@ -936,11 +936,11 @@ elif page == "Transaction Explorer":
         )
         c2.metric(
             "Predicted Class",
-            "FRAUD" if predicted_class else "LEGITIMATE"
+            "FRAUD" if predicted_class else "genuine"
         )
         c3.metric(
             "Actual Class",
-            "FRAUD" if actual_class else "LEGITIMATE"
+            "FRAUD" if actual_class else "genuine"
         )
         st.progress(float(probability))
         if actual_class == predicted_class:
@@ -949,21 +949,21 @@ elif page == "Transaction Explorer":
             )
         elif predicted_class == 1 and actual_class == 0:
             st.warning(
-                "False Positive: Legitimate transaction predicted as fraud."
+                "False Positive: genuine transaction predicted as fraud."
             )
         elif predicted_class == 0 and actual_class == 1:
             st.error(
-                "False Negative: Fraud transaction predicted as legitimate."
+                "False Negative: Fraud transaction predicted as genuine."
             )
         st.markdown("---")
         st.subheader("Explore Transaction Records")
         transaction_filter = st.selectbox(
             "Filter Transactions",
-            ["All", "Fraud Only", "Legitimate Only"]
+            ["All", "Fraud Only", "genuine Only"]
         )
         if transaction_filter == "Fraud Only":
             explorer_data = df[df["Class"] == 1]
-        elif transaction_filter == "Legitimate Only":
+        elif transaction_filter == "genuine Only":
             explorer_data = df[df["Class"] == 0]
         else:
             explorer_data = df
