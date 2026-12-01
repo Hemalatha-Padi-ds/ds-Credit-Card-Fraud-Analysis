@@ -19,7 +19,7 @@ from sklearn.metrics import (
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_PATH = (ROOT_DIR / "data" / "processed"/ "creditcard_test.csv")
 MODEL_DIR = ROOT_DIR / "models"
-st.set_page_config(page_title="Credit Card Fraud Explorer",page_icon="💳",layout="wide",initial_sidebar_state="expanded")
+st.set_page_config(page_title="Credit Card Fraud Explorer",layout="wide",initial_sidebar_state="expanded")
 st.markdown("""
 <style>
 /* Main background */
