@@ -87,17 +87,25 @@ p, label {
 /* Buttons */
 .stButton > button,
 .stDownloadButton > button {
-    background-color: #1677E8;
-    color: white;
+    background-color: #1677E8 !important;
+    color: #FFFFFF !important;
     border-radius: 8px;
     border: none;
     font-weight: 600;
     padding: 9px 18px;
 }
+
+/* Button text */
+.stButton > button p,
+.stDownloadButton > button p {
+    color: #FFFFFF !important;
+}
+
+/* Button hover */
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background-color: #095CB8;
-    color: white;
+    background-color: #095CB8 !important;
+    color: #FFFFFF !important;
 }
 /* Input fields */
 .stNumberInput input {
