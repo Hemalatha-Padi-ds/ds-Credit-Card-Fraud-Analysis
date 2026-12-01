@@ -331,13 +331,13 @@ elif page == "Fraud Predictor":
             format="%.2f"
         )
     with col2:
-        transaction_hours = st.number_input(
-            "Elapsed Time Since First Transaction (Hours)",
+        transaction = st.number_input(
+            "Elapsed Time Since First Transaction (seconds)",
             min_value=0.0,
-            value=1.0,
-            step=0.5
+            value=3600.0,
+            step=1800.0
         )
-    transaction_time = transaction_hours * 3600
+    transaction_time = transaction * 3600
     st.markdown("---")
     st.subheader("Additional Transaction Features")
     st.info(
@@ -443,13 +443,13 @@ elif page == "Fraud Analytics":
             format="%.2f"
             )
         with col2:
-            transaction_hours = st.number_input(
-            "Transaction Time (Hours)",
+            transaction = st.number_input(
+            "Transaction Time (Seconds)",
             min_value=0.0,
-            value=1.0,
-            step=0.5
+            value=3600.0,
+            step=1800.0
             )
-        transaction_time = transaction_hours * 3600
+        transaction_time = transaction * 3600
         st.markdown("---")
         st.subheader("Transaction Feature Profile")
         st.info(
