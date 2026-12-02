@@ -254,7 +254,7 @@ if page == "Overview":
     c2.metric("Fraud Transactions", f"{fraud:,}")
     c3.metric("genuine", f"{genuine:,}")
     c4.metric("Fraud Rate", f"{fraud_percentage:.3f}%")
-    c5.metric("Fraud Amount", f"${fraud_amount:,}")
+    c5.metric("Fraud Amount (Euro)", f"{fraud_amount:,}")
     st.markdown("---")
     st.subheader("Transaction Analysis")
     left, right = st.columns(2)
@@ -332,7 +332,7 @@ elif page == "Fraud Predictor":
     col1, col2 = st.columns(2)
     with col1:
         amount = st.number_input(
-            "Transaction Amount (€)",
+            "Transaction Amount (Euro)",
             min_value=0.0,
             value=100.0,
             step=10.0,
@@ -444,7 +444,7 @@ elif page == "Fraud Analytics":
         col1, col2 = st.columns(2)
         with col1:
             amount = st.number_input(
-            "Transaction Amount (€)",
+            "Transaction Amount (Euro)",
             min_value=0.0,
             value=100.0,
             step=10.0,
@@ -569,12 +569,12 @@ elif page == "Fraud Analytics":
                 ]
                 c1, c2 = st.columns(2)
                 c1.metric(
-                "Historical Fraud Median",
-                f"€{fraud_amounts.median():.2f}"
+                "Historical Fraud Median(Euro)",
+                f"{fraud_amounts.median():.2f}"
                 )
                 c2.metric(
-                "Historical genuine Median",
-                f"€{genuine_amounts.median():.2f}"
+                "Historical genuine Median(Euro)",
+                f"{genuine_amounts.median():.2f}"
                 )
                 fig = px.histogram(
                 df,
@@ -903,7 +903,7 @@ elif page == "Transaction Explorer":
         selected_row = df.iloc[int(search_id) - 1]
         c1, c2, c3 = st.columns(3)
         c1.metric("Transaction Number", f"{int(search_id)}")
-        c2.metric("Transaction Amount", f"${selected_row['Amount']:.2f}")
+        c2.metric("Transaction Amount (Euro)", f"{selected_row['Amount']:.2f}")
         c3.metric("Actual Class", "FRAUD" if selected_row["Class"] == 1 else "genuine")
         with st.expander("View Complete Transaction Features"):
             st.dataframe(
