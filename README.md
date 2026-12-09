@@ -3,7 +3,7 @@ Credit-Card-Fraud-Anomaly-and-Risk-dashboard-IDS_2026
 ## Project Overview
 Credit card fraud is a major challenge in the financial industry. This project aims to detect fraudulent credit card transactions using DataScience techniques.
 
-The system analyzes transaction data, identifies patterns, handles class imbalance, trains machine learning models, and predicts whether a transaction is fraudulent or legitimate.
+analyzes transaction data, identifies patterns, handles class imbalance, trains machine learning models, and predicts whether a transaction is fraudulent or legitimate.
 
 An interactive dashboard is also developed to visualize transaction data and fraud detection results.
 
@@ -35,13 +35,11 @@ An interactive dashboard is also developed to visualize transaction data and fra
 1. Data Collection
 2. Data Cleaning and Preprocessing
 3. Exploratory Data Analysis
-4. Statistical Reasoning
-5. Feature Engineering
+4. Statistical Reasoning & Feature Engineering
 6. Class Imbalance Handling
 7. Model Training
 8. Model Evaluation
-9. Fraud Prediction
-10. Dashboard Development
+9. Dashboard Development
 
 ##  Machine Learning Algorithms
 
